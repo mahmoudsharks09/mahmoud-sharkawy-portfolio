@@ -1,0 +1,7 @@
+.vercel
+.env*
+.gitignore
+covers
+cv
+README.md
+package.json

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { background: var(--bg); position: relative; font-family: "Bricolage Grotesque", sans-serif; color: #13111a; }
+  .grain { position: absolute; inset: 0; opacity: .09; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .word { position: absolute; left: -20px; bottom: -70px; font-weight: 800; font-size: 360px; letter-spacing: -0.06em; line-height: 1;
+    color: transparent; -webkit-text-stroke: 3px rgba(19,17,26,.16); white-space: nowrap; }
+  .blob { position: absolute; border-radius: 50%; background: rgba(255,255,255,.22); }
+  .b1 { width: 720px; height: 720px; right: -160px; top: -260px; }
+  .b2 { width: 260px; height: 260px; left: 120px; top: 90px; background: rgba(19,17,26,.07); }
+  .label { position: absolute; left: 70px; top: 64px; display: flex; gap: 12px; align-items: center; }
+  .label b { font-size: 46px; letter-spacing: -0.04em; }
+  .label span { font: 600 15px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; padding: 7px 12px; border-radius: 8px; background: #13111a; color: #f3ede2; }
+
+  .laptop { position: absolute; left: 150px; top: 190px; width: 1080px; transform: perspective(2400px) rotateY(9deg) rotateX(3deg); transform-origin: left center; filter: drop-shadow(0 50px 60px rgba(19,17,26,.35)); }
+  .screen { background: #0d0c11; border-radius: 26px 26px 0 0; padding: 22px 22px 0; }
+  .screen .view { border-radius: 8px 8px 0 0; overflow: hidden; aspect-ratio: 16/10; background: #fff; }
+  .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .base { height: 30px; background: linear-gradient(#d9d6df, #a9a5b2); border-radius: 0 0 22px 22px; margin: 0 -50px; position: relative; }
+  .base::after { content: ""; position: absolute; left: 50%; top: 0; width: 170px; height: 11px; transform: translateX(-50%); background: #8f8b99; border-radius: 0 0 12px 12px; }
+
+  .phone { position: absolute; right: 120px; bottom: 60px; width: 300px; background: #0d0c11; border-radius: 52px; padding: 12px;
+    transform: rotate(4deg); filter: drop-shadow(0 40px 50px rgba(19,17,26,.4)); }
+  .phone .view { width: 100%; border-radius: 40px; overflow: hidden; background: var(--sb, #fff); position: relative; }
+  .phone .sbar { height: 34px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 24px 4px; font: 700 12px -apple-system, "Helvetica Neue", sans-serif; color: var(--sc, #111); }
+  .phone img { width: 100%; aspect-ratio: 390 / 760; object-fit: cover; object-position: top; display: block; }
+  .phone .view::before { content: ""; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 96px; height: 28px; background: #0d0c11; border-radius: 20px; z-index: 2; }
+
+  /* B2Bridge: hand-built screens instead of screenshots */
+  .api { width: 100%; height: 100%; background: #13111a; color: #a29bb0; font: 400 21px/1.75 "JetBrains Mono", monospace; padding: 40px 48px; }
+  .api h4 { font: 800 34px "Bricolage Grotesque"; color: #f3ede2; margin-bottom: 18px; letter-spacing: -0.02em; }
+  .api .row { display: flex; gap: 18px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .m { display: inline-block; width: 92px; font-weight: 600; }
+  .get { color: #7fe0b5; } .post { color: #ffd166; } .put { color: #b6a4ff; } .del { color: #ff6b3d; }
+  .json { width: 100%; height: 100%; background: #1c1926; color: #a29bb0; font: 400 15px/1.7 "JetBrains Mono", monospace; padding: 64px 22px 22px; white-space: pre; }
+  .json .k { color: #b6a4ff; } .json .s { color: #7fe0b5; } .json .n { color: #ffd166; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="word" id="word"></div>
+  <div class="label"><span id="kind"></span></div>
+  <div class="laptop"><div class="screen"><div class="view" id="desk"></div></div><div class="base"></div></div>
+  <div class="phone"><div class="view" id="mob"></div></div>
+  <div class="grain"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.body.style.setProperty('--bg', q.get('bg'));
+  word.textContent = q.get('name');
+  kind.textContent = q.get('kind');
+  if (q.get('b2b')) {
+    const R = [['get','GET','/company/search'],['get','GET','/service-provider'],['post','POST','/service-request'],['get','GET','/Offer/search'],['put','PUT','/review/:id'],['post','POST','/portfolio'],['del','DELETE','/payment/:id'],['get','GET','/user']];
+    desk.innerHTML = '<div class="api"><h4>B2Bridge API · localhost:8080</h4>' + R.map(r => `<div class="row"><span class="m ${r[0]}">${r[1]}</span><span>${r[2]}</span></div>`).join('') + '</div>';
+    mob.innerHTML = `<div class="json">[
+  {
+    <span class="k">"id"</span>: <span class="n">12</span>,
+    <span class="k">"company_id"</span>: <span class="n">4</span>,
+    <span class="k">"service"</span>: <span class="s">"Web app"</span>,
+    <span class="k">"status"</span>: <span class="s">"open"</span>,
+    <span class="k">"offers"</span>: <span class="n">4</span>
+  },
+  {
+    <span class="k">"id"</span>: <span class="n">13</span>,
+    <span class="k">"company_id"</span>: <span class="n">9</span>,
+    <span class="k">"service"</span>: <span class="s">"Branding"</span>,
+    <span class="k">"status"</span>: <span class="s">"hired"</span>,
+    <span class="k">"offers"</span>: <span class="n">7</span>
+  }
+]</div>`;
+  } else {
+    desk.innerHTML = `<img src="${q.get('d')}">`;
+    mob.style.setProperty('--sb', q.get('sb') || '#fff'); mob.style.setProperty('--sc', q.get('sc') || '#111');
+    mob.innerHTML = `<div class="sbar"><span>9:41</span><span>●●● ▮</span></div><img src="${q.get('m')}">`;
+  }
+</script>
+</body>
+</html>
