@@ -9,8 +9,8 @@
   --lilac: #b6a4ff;
   --mint: #7fe0b5;
   --sun: #ffd166;
-  --skin: #c98d63;
-  --skin-shade: #b07650;
+  --skin: #e3b088;
+  --skin-shade: #c48a62;
   --hair: #2a1d17;
   --hoodie: #1d1d23;
   --hoodie-2: #34343e;
@@ -142,8 +142,6 @@ h3 { font-size: 26px; letter-spacing: -0.02em; line-height: 1.05; }
 .skin { fill: var(--skin); }
 .skin-shadow { fill: var(--skin-shade); opacity: 0.55; }
 .blush { fill: #e0705a; opacity: 0.22; }
-.beard { fill: #2a1d17; opacity: 0.42; }
-.stache { fill: #2a1d17; opacity: 0.7; }
 .hair path { fill: #241813; }
 .hair-hi path { fill: none; stroke: #5b4032; stroke-width: 3; stroke-linecap: round; opacity: 0.9; }
 .brow { fill: none; stroke: #241813; stroke-width: 5.5; stroke-linecap: round; }
