@@ -6,240 +6,91 @@
   <title>Mahmoud Sharkawy · Developer & Designer</title>
   <meta name="description" content="Mahmoud Sharkawy, software engineering student in Cairo. Websites, full-stack apps, brand visuals and video editing." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#13111a" />
+  <meta name="theme-color" content="#e9ebea" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <header class="nav">
-    <a href="#top" class="nav__logo">ms<span>.</span></a>
-    <nav class="nav__links">
+  <header class="nav" id="top">
+    <a href="#top">Mahmoud Sharkawy</a>
+    <nav aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#beyond">Video & design</a>
+      <a href="#film">Film and brand</a>
       <a href="#about">About</a>
-      <a href="#contact" class="nav__cta">Say hi</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <!-- ============ HERO: pinned, scroll-driven ============ -->
-  <section class="hero" id="top" data-step="0">
-    <div class="hero__stage">
-      <div class="hero__copy">
-        <div class="step step--0">
-          <h1>Hi, I'm<br><em>Mahmoud.</em></h1>
-          <p class="lede">Scroll down and I'll introduce myself.</p>
-        </div>
-        <div class="step step--1">
-          <h1>Mahmoud<br><em>Sharkawy.</em></h1>
-          <p class="lede">Software engineering student in Cairo. I build things people actually use, then make them look good.</p>
-        </div>
-        <div class="step step--2">
-          <h1>Code, design<br><em>&amp; a little film.</em></h1>
-          <ul class="chips">
-            <li>Websites</li><li>Full-stack apps</li><li>Brand visuals</li><li>Video editing</li>
-          </ul>
-          <a href="#work" class="btn">See the work <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span></a>
-        </div>
+  <main>
+    <section class="hero">
+      <h1><span class="line"><span data-line style="--i:0">Mahmoud</span></span> <span class="line"><span data-line style="--i:1">Sharkawy</span></span></h1>
+      <div class="hero__intro">
+        <p>Software engineering student in Cairo. I build things people actually use, then make them look good.</p>
+        <a class="button" href="#work">See the work</a>
       </div>
+      <div class="reel" id="reel"></div>
+      <p class="reel__cap" id="reelCap"></p>
+    </section>
 
-      <div class="hero__dude">
-        <div class="bubble"><span class="bubble__text">Hi! 👋</span></div>
-        <svg class="dude" viewBox="0 0 400 520" role="img" aria-label="Illustrated Mahmoud: wavy hair, glasses and a black hoodie with the hood up, waving">
-          <defs>
-            <!-- body stays inside the circle; the head and the waving hand can pop out above it -->
-            <clipPath id="badge"><circle cx="200" cy="318" r="172" /><rect x="0" y="0" width="400" height="300" /></clipPath>
-            <radialGradient id="glow" cx="50%" cy="38%" r="60%">
-              <stop offset="0" stop-color="#fff" stop-opacity="0.28" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="hoodieShade" x1="0" x2="1">
-              <stop offset="0" stop-color="#2e2e37" /><stop offset="0.45" stop-color="#1e1e25" /><stop offset="1" stop-color="#16161b" />
-            </linearGradient>
-          </defs>
+    <section class="work" id="work">
+      <h2 data-reveal>Things I've built<br> and shipped</h2>
+      <div id="projects"></div>
+    </section>
 
-          <!-- circle layers -->
-          <circle class="orbit" cx="200" cy="318" r="192" />
-          <circle class="disc-base" cx="200" cy="318" r="172" />
-          <circle class="disc-ring" cx="200" cy="318" r="136" />
-          <circle class="disc-ring disc-ring--2" cx="200" cy="318" r="98" />
-          <circle cx="200" cy="318" r="172" fill="url(#glow)" />
-          <circle class="dot dot--1" cx="56" cy="214" r="9" />
-          <circle class="dot dot--2" cx="352" cy="420" r="6" />
-          <path class="spark" d="M70 120 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 Z" />
-
-          <g clip-path="url(#badge)">
-            <ellipse class="cast" cx="200" cy="356" rx="118" ry="22" />
-            <!-- body -->
-            <path class="hoodie" d="M44 530 C48 424 96 372 160 356 L240 356 C304 372 352 424 356 530 Z" />
-            <path class="hoodie-fold" d="M118 430 C124 468 126 500 124 530" /><path class="hoodie-fold" d="M282 430 C276 468 274 500 276 530" />
-            <path class="neck" d="M176 296 L176 346 Q200 362 224 346 L224 296 Z" />
-            <!-- hood (up) -->
-            <path class="hood" d="M108 334 C90 250 96 150 148 108 C176 86 224 86 252 108 C304 150 310 250 292 334 C262 362 138 362 108 334 Z" />
-            <path class="hood-inner" d="M124 322 C110 250 116 162 156 126 C178 108 222 108 244 126 C284 162 290 250 276 322 C250 342 150 342 124 322 Z" />
-            <g class="strings">
-              <path d="M172 352 C170 380 168 402 166 424" /><path d="M228 352 C230 380 232 402 234 424" />
-              <rect x="161" y="422" width="10" height="17" rx="4" /><rect x="229" y="422" width="10" height="17" rx="4" />
-            </g>
-            <text class="print" x="200" y="478" text-anchor="middle">ms<tspan class="print-dot">.</tspan></text>
-
-            <!-- head -->
-            <g class="head">
-              <path class="skin" d="M136 200 C136 150 164 130 200 130 C236 130 264 150 264 200 L264 246 C264 294 236 324 200 324 C164 324 136 294 136 246 Z" />
-              <path class="skin-shadow" d="M136 196 C150 188 166 186 178 190 C192 196 214 196 228 190 C240 186 252 188 264 196 L264 214 C246 206 160 206 136 214 Z" />
-              <ellipse class="blush" cx="158" cy="270" rx="13" ry="8" /><ellipse class="blush" cx="242" cy="270" rx="13" ry="8" />
-              <!-- mouth -->
-              <path class="mouth" d="M184 289 Q200 303 216 289" />
-              <path class="mouth-open" d="M185 287 Q200 311 215 287 Z" />
-              <!-- nose -->
-              <path class="nose" d="M199 246 Q192 264 200 268 Q205 269 208 265" />
-              <!-- brows -->
-              <path class="brow" d="M156 212 Q170 204 186 210" /><path class="brow" d="M214 210 Q230 204 244 212" />
-              <!-- eyes -->
-              <g class="eyes">
-                <circle cx="171" cy="238" r="5.5" /><circle cx="229" cy="238" r="5.5" />
-                <circle class="eye-hi" cx="173" cy="236" r="1.8" /><circle class="eye-hi" cx="231" cy="236" r="1.8" />
-              </g>
-              <!-- glasses -->
-              <g class="glasses">
-                <rect x="147" y="222" width="47" height="35" rx="12" /><rect x="206" y="222" width="47" height="35" rx="12" />
-                <path d="M194 236 Q200 230 206 236" /><path d="M147 232 L136 230" /><path d="M253 232 L264 230" />
-              </g>
-              <path class="lens-glint" d="M155 230 l8 -3 M214 230 l8 -3" />
-              <!-- medium wavy hair -->
-              <g class="hair">
-                <path d="M130 212 C122 152 156 112 204 110 C254 112 282 152 270 210 C264 192 256 182 246 178 C240 188 226 192 214 186 C204 198 186 198 178 188 C166 198 150 196 146 186 C138 192 133 200 130 212 Z" />
-                <path d="M146 186 C134 172 140 148 160 140 C152 156 152 172 162 184 Z" />
-                <path d="M246 178 C262 168 262 146 246 136 C252 152 248 166 238 176 Z" />
-              </g>
-              <g class="hair-hi">
-                <path d="M152 156 C166 138 186 134 204 140" /><path d="M188 128 C204 120 224 122 238 132" />
-                <path d="M170 172 C182 160 198 158 212 164" /><path d="M222 150 C236 146 248 152 254 162" />
-              </g>
-              <!-- hood rim, in front of the hair -->
-              <path class="hood-rim" d="M120 330 C104 250 110 160 152 120 C176 98 224 98 248 120 C290 160 296 250 280 330" />
-            </g>
-
-            <!-- waving arm -->
-            <g class="arm-wave">
-              <path class="sleeve" d="M296 384 C324 360 340 318 344 274 L378 282 C376 330 360 384 326 428 Z" />
-              <path class="cuff" d="M342 276 L380 284" />
-              <g class="hand">
-                <path class="skin" d="M340 258 C338 236 344 214 352 212 C358 211 360 220 359 232 L360 208 C360 200 372 200 372 208 L372 230 L374 212 C374 204 386 204 386 212 L384 236 L388 222 C390 214 400 216 398 226 L392 258 C388 274 376 280 362 278 C350 276 342 270 340 258 Z" />
-                <path class="hand-line" d="M352 250 C358 254 366 254 372 250" />
-              </g>
-            </g>
-
-            <!-- laptop (last step) -->
-            <g class="laptop">
-              <path class="laptop__lid" d="M100 424 h200 a10 10 0 0 1 10 10 l-12 96 h-196 l-12 -96 a10 10 0 0 1 10 -10 Z" />
-              <circle class="laptop__logo" cx="200" cy="474" r="14" />
-              <text class="laptop__sticker" x="200" y="479" text-anchor="middle">ms.</text>
-            </g>
-          </g>
-        </svg>
+    <section class="film" id="film">
+      <h2 data-reveal>I edit video and<br> design brands too</h2>
+      <div class="row">
+        <figure style="--r:1.7778" data-reveal>
+          <video src="assets/media/flare-film.mp4" poster="assets/media/flare-film.jpg" muted loop playsinline preload="none" aria-label="Flare launch film excerpt"></video>
+          <figcaption><b>Flare, launch film</b> Cut, pacing and colour on a 4K brand film. This is an eight-second excerpt.</figcaption>
+        </figure>
+        <figure style="--r:.5625" data-reveal>
+          <video src="assets/media/flare-reel.mp4" poster="assets/media/flare-reel.jpg" muted loop playsinline preload="none" aria-label="Flare logo reveal"></video>
+          <figcaption><b>Flare, logo reveal</b> Vertical reel for social.</figcaption>
+        </figure>
       </div>
+      <div class="row row--brand">
+        <figure style="--r:.8" data-reveal>
+          <img src="assets/stills/septieme-box.webp" width="1200" height="1501" loading="lazy" alt="Long drop earrings with green stones on a black Septième card edged in red" />
+          <figcaption><b>Septième, art direction</b> Black, red and gold for a jewellery house in Cairo, from the storefront to the card in the box.</figcaption>
+        </figure>
+        <figure style="--r:1.2644" data-reveal>
+          <img src="assets/stills/ahwa-logo.webp" width="1100" height="870" loading="lazy" alt="Ahwa logo: a hand-drawn tea glass with Arabic lettering" />
+          <figcaption><b>Ahwa, brand identity</b> A loud, local identity: bold Arabic type, a hand-drawn tea glass, Cairo red.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <div class="hero__progress"><span></span><span></span><span></span></div>
-      <p class="hero__hint mono">scroll</p>
+    <section class="about" id="about">
+      <h2 data-reveal>A developer who<br> cares how it looks</h2>
+      <div class="about__text">
+        <p data-reveal>I'm a software engineering student in Cairo. I like taking an idea from a sketch to something live, from the database up to the last hover state. Most of my projects start with a real problem around me, like finding a café to study in or planning an outing with friends, and end with a link I can send to people.</p>
+        <p data-reveal>I work in React, TypeScript, Node.js, Express, MongoDB, MySQL, Next.js, Flutter, Java and Python. I design in Figma, from landing pages to colour systems, and build mobile apps with Flutter and Capacitor.</p>
+      </div>
+      <dl class="ledger">
+        <div data-reveal><dt>GASCO</dt><dd>Professional internship, completed with a certificate.</dd><dd>2025</dd></div>
+        <div data-reveal><dt>AMIT</dt><dd>Full-stack development course.</dd><dd>6 months</dd></div>
+        <div data-reveal><dt>Freelance</dt><dd>Websites and visuals for real clients and brands.</dd><dd>Ongoing</dd></div>
+        <div data-reveal><dt>GDSC and volunteering</dt><dd>Google Developer Student Club, tech clubs and student events.</dd><dd>Community</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h2 data-reveal>Let's build<br> something</h2>
+    <div class="contact__links" data-reveal>
+      <a class="button" href="mailto:mahmoud12bn5@gmail.com">mahmoud12bn5@gmail.com</a>
+      <a class="link" href="https://www.linkedin.com/in/mahmoud-sharkawy-bb1561249" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://github.com/mahmoudsharks09" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="assets/Mahmoud-Sharkawy-CV.pdf" target="_blank">CV (PDF)</a>
     </div>
-  </section>
+    <p class="contact__foot"><span>© 2026 Mahmoud Sharkawy, Cairo</span><a class="link" href="#top">Back to top</a></p>
+    <p class="credits">Cover photos, cropped and with type added: <a href="https://commons.wikimedia.org/wiki/File:6_October_Bridge_and_Ramses_Hilton_at_night-Cairo.JPG">Cairo at night</a> by Faris knight, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Kairo_2016-03-28g.jpg">El Fishawy café</a> by Djehouty, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:200501-N-LW757-4054_(49891138472).jpg">Dental tools</a> by Navy Medicine, public domain. <a href="https://unsplash.com/photos/63qfL0TciY8">Bridge</a> by Johnny Lam and vegetable shelves, Unsplash.</p>
+  </footer>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Node.js</span><i>✦</i><span>Express</span><i>✦</i><span>MongoDB</span><i>✦</i><span>MySQL</span><i>✦</i><span>Next.js</span><i>✦</i><span>Flutter</span><i>✦</i><span>Figma</span><i>✦</i><span>Video editing</span><i>✦</i><span>Java</span><i>✦</i><span>Python</span><i>✦</i>
-      <span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Node.js</span><i>✦</i><span>Express</span><i>✦</i><span>MongoDB</span><i>✦</i><span>MySQL</span><i>✦</i><span>Next.js</span><i>✦</i><span>Flutter</span><i>✦</i><span>Figma</span><i>✦</i><span>Video editing</span><i>✦</i><span>Java</span><i>✦</i><span>Python</span><i>✦</i>
-    </div>
-  </div>
-
-  <!-- ============ WORK ============ -->
-  <section class="work" id="work">
-    <div class="section-head">
-      <p class="mono">01 / selected work</p>
-      <h2>Things I've built<br>and shipped.</h2>
-      <p class="section-head__note">Every project here is live. Click through and try them.</p>
-    </div>
-    <div class="projects" id="projects"></div>
-  </section>
-
-  <!-- ============ BEYOND CODE ============ -->
-  <section class="beyond" id="beyond">
-    <div class="section-head">
-      <p class="mono">02 / beyond code</p>
-      <h2>I edit video and<br>design brands too.</h2>
-    </div>
-
-    <div class="studio">
-      <article class="editor reveal">
-        <div class="editor__bar"><span class="dots"><i></i><i></i><i></i></span><span class="mono"><svg class="ico ico--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5"/></svg> flare_launch_film.prproj</span><span class="badge4k">4K</span></div>
-        <div class="editor__view"><video id="filmVideo" src="assets/media/flare-film.mp4" poster="assets/media/flare-film.jpg" autoplay muted loop playsinline></video></div>
-        <div class="edtl" aria-hidden="true">
-          <div class="ruler"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span></div>
-          <div class="track"><b>V1</b><div class="clips"><span style="--w:22%;--c:var(--tang)">intro</span><span style="--w:18%;--c:var(--lilac)">car_int</span><span style="--w:26%;--c:var(--sun)">close_up</span><span style="--w:34%;--c:var(--mint)">drive</span></div></div>
-          <div class="track"><b>A1</b><div class="wave" id="wave"></div></div>
-          <div class="playhead" id="playhead"></div>
-        </div>
-        <div class="editor__cap">
-          <div><span class="tag">Video editing</span><h3>Flare: launch film</h3></div>
-          <p>Cut, pacing and colour on a 4K brand film. Playing here: an 8-second excerpt.</p>
-        </div>
-      </article>
-
-      <article class="reel reveal">
-        <div class="reel__phone"><video src="assets/media/flare-reel.mp4" poster="assets/media/flare-reel.jpg" autoplay muted loop playsinline></video></div>
-        <div class="reel__cap"><span class="tag tag--lilac">Motion graphics</span><h3>Flare: logo reveal</h3><p>Vertical reel for social.</p></div>
-      </article>
-    </div>
-
-    <div class="brandrow">
-      <article class="bcard reveal">
-        <div class="bcard__img" style="background:#e3262f"><img src="assets/work/ahwa-logo.jpg" alt="Ahwa logo: a hand-drawn tea glass with Arabic lettering" loading="lazy" /></div>
-        <div class="bcard__cap"><span class="tag tag--sun">Brand identity</span><h3>Ahwa</h3><p>A loud, local identity: bold Arabic type, a hand-drawn tea glass, Cairo red.</p></div>
-      </article>
-      <article class="bcard reveal">
-        <div class="bcard__img" style="background:#1f3b2c"><img src="assets/work/septieme-crop.jpg?v=2" alt="Septième enamel bangles in an editorial layout" loading="lazy" /></div>
-        <div class="bcard__cap"><span class="tag tag--sun">Art direction</span><h3>Septième</h3><p>An editorial storefront for enamel bangles from Cairo.</p></div>
-      </article>
-      <article class="bcard bcard--list reveal">
-        <span class="tag tag--mint">Also on my desk</span>
-        <ul class="also">
-          <li><i style="--c:var(--tang)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></i><div><b>UI & visual design</b><span>Figma, landing pages, colour systems</span></div></li>
-          <li><i style="--c:var(--lilac)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></i><div><b>Mobile apps</b><span>Flutter and Capacitor builds</span></div></li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="about" id="about">
-    <div class="section-head">
-      <p class="mono">03 / about</p>
-      <h2>A developer who<br>cares how it looks.</h2>
-    </div>
-    <div class="about__grid">
-      <p class="about__text reveal">I'm a software engineering student in Cairo. I like taking an idea from a sketch to something live, from the database up to the last hover state. Most of my projects start with a real problem around me, like finding a café to study in or planning an outing with friends, and end with a link I can send to people.</p>
-      <ol class="timeline reveal">
-        <li><span class="mono">2025</span><b>GASCO</b><p>Professional internship, completed with a certificate.</p></li>
-        <li><span class="mono">6 months</span><b>AMIT</b><p>Full-stack development course.</p></li>
-        <li><span class="mono">ongoing</span><b>Freelance</b><p>Websites and visuals for real clients and brands.</p></li>
-        <li><span class="mono">community</span><b>GDSC & volunteering</b><p>Google Developer Student Club, tech clubs and student events.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section class="contact" id="contact">
-    <p class="mono">04 / contact</p>
-    <h2>Let's build<br><em>something.</em></h2>
-    <div class="contact__links">
-      <a class="btn" href="mailto:mahmoud12bn5@gmail.com"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></svg> mahmoud12bn5@gmail.com <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-      <a class="btn btn--ghost" href="https://www.linkedin.com/in/mahmoud-sharkawy-bb1561249" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn</a>
-      <a class="btn btn--ghost" href="https://github.com/mahmoudsharks09" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg> GitHub</a>
-      <a class="btn btn--ghost" href="assets/Mahmoud-Sharkawy-CV.pdf" target="_blank"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg> CV (PDF)</a>
-    </div>
-    <footer class="foot"><span class="mono">© 2026 Mahmoud Sharkawy · Cairo, Egypt</span><a href="#top" class="totop">Back to top <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a></footer>
-  </section>
-
-  <script src="main.js"></script>
+  <script src="main.js?v=8"></script>
 </body>
 </html>

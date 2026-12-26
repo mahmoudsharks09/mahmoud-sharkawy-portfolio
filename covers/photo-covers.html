@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>Project covers</title>
+<!-- One 2000x1250 cover per project: open photo-covers.html?p=ahwa. Photo sources are listed in the README. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,400&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Inter+Tight:wght@500;700&family=Jost:wght@400;500&family=Lalezar&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{width:2000px;height:1250px;overflow:hidden;background:#000}
+section{display:none;position:relative;width:2000px;height:1250px;overflow:hidden;color:#fff;font-family:"Bricolage Grotesque"}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.w,.t{position:absolute;white-space:nowrap}.w{line-height:.8;font-weight:800;letter-spacing:-.042em}.t{font-size:50px;line-height:1.15;font-weight:500;letter-spacing:-.015em}
+.sh{position:absolute;inset:0}
+#shella .ph{filter:contrast(1.05) saturate(1.05)}
+#shella .w{left:60px;bottom:120px;font-size:690px;color:#fff1df}#shella .t{left:84px;top:72px;color:#fff1df}
+#shella .sh{background:linear-gradient(#0008,#0000 30%,#0000 45%,#0009)}
+#ahwa .ph{filter:saturate(1.1) contrast(1.05) brightness(.72)}
+#ahwa .w{font-family:Anton;font-weight:400;letter-spacing:-.012em}
+#ahwa .a{left:72px;bottom:118px;font-size:760px;color:#fff4dc}#ahwa .b{right:70px;bottom:775px;font:400 400px/.8 Lalezar;color:#ffc533}
+#ahwa .t{left:84px;top:72px}
+#denttech .ph{filter:grayscale(1) contrast(1.15) brightness(1.05)}#denttech .sh{background:#0a6a73;mix-blend-mode:color}#denttech .s2{position:absolute;inset:0;background:linear-gradient(#06363cd9,#06363c00 55%)}
+#denttech .w{left:60px;top:100px;font-size:440px;letter-spacing:-.045em}#denttech .t{right:84px;bottom:76px}
+#gomart .ph{filter:saturate(1.15) brightness(.78)}
+#gomart .w{font-family:"Inter Tight";font-weight:700;left:52px;top:385px;font-size:590px;letter-spacing:-.065em}#gomart .t{left:84px;bottom:76px;font-family:"Inter Tight"}
+#gomart .sh{background:linear-gradient(#0000 25%,#0006 50%,#0008)}
+#serenite .w{font-weight:400;left:50px;top:96px;font-size:560px;letter-spacing:-.03em;color:#f6e6e4}#serenite .t{left:84px;bottom:76px;font-weight:400;color:#f6e6e4}
+#serenite .cut{clip-path:polygon(44.6% 14%,46% 13.2%,54.4% 13.2%,56.2% 14.2%,56.2% 32%,55% 34%,53.8% 34.6%,53.8% 36.6%,60.5% 37.5%,61.8% 40%,61.4% 77%,39% 77%,39% 40%,40% 37.8%,46.8% 36.6%,46.8% 34.4%,44.8% 33%)}
+#serenite .sh{background:linear-gradient(#0000 60%,#0008)}
+#b2bridge .ph{object-position:50% 60%}
+#b2bridge .w{left:56px;bottom:178px;font-size:480px;letter-spacing:-.04em}#b2bridge .w span{color:#ff7a3d}#b2bridge .t{left:84px;bottom:72px}
+#b2bridge .sh{background:linear-gradient(#0000 45%,#0007)}
+#septieme{background:#b3001f}#septieme .ph{left:auto;right:0;width:1060px}
+#septieme .w{font-family:"Bodoni Moda";font-weight:400;letter-spacing:.08em;font-size:146px;left:84px;top:520px}
+#septieme .d{position:absolute;left:92px;top:712px;display:flex;gap:26px}#septieme .d i{width:18px;height:18px;border-radius:50%;background:#fff}#septieme .d i:last-child{background:#111}
+#septieme .t{left:88px;bottom:76px;font-family:Jost;letter-spacing:0;font-weight:400}
+</style>
+<section id="shella"><img class="ph" src="photos/shella.jpg"><div class="sh"></div><p class="w">Shella</p><p class="t">Plan the khoroga together</p></section>
+<section id="ahwa"><img class="ph" src="photos/ahwa.jpg"><p class="w a">AHWA</p><p class="w b">قهوة</p><p class="t">Find a café to study in, anywhere in Cairo</p></section>
+<section id="denttech"><img class="ph" src="photos/denttech.jpg"><div class="sh"></div><div class="s2"></div><p class="w">Dent Tech</p><p class="t">Everything your clinic runs on</p></section>
+<section id="gomart"><img class="ph" src="photos/gomart.jpg"><div class="sh"></div><p class="w">GoMart</p><p class="t">Everything you need, one place</p></section>
+<section id="serenite"><img class="ph" src="photos/serenite.jpg"><div class="sh"></div><p class="w">serenite</p><img class="ph cut" src="photos/serenite.jpg"><p class="t">Taif rose and oud oils</p></section>
+<section id="b2bridge"><img class="ph" src="photos/b2bridge.jpg"><div class="sh"></div><p class="w">B2<span>Bridge</span></p><p class="t">Where companies find the right help</p></section>
+<section id="septieme"><img class="ph" src="photos/septieme.jpg"><p class="w">SEPTIÈME</p><div class="d"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="t">Jewellery from Cairo</p></section>
+<script>document.getElementById(new URLSearchParams(location.search).get('p')||'shella').style.display='block'</script>
